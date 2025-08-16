@@ -1,0 +1,24 @@
+import cats.effect.IO
+import cats.effect.unsafe.implicits.global
+
+object Main_IO_2:
+
+  def main(args: Array[String]): Unit = {
+
+    println(s"""args="${args.mkString(" ")}"""")
+
+    val result: IO[String] =
+      divide(args)
+        .handleErrorWith(handle)
+
+    println(s"result=${result.unsafeRunSync()}")
+  }
+
+  def divide(args: Array[String]): IO[String] =
+    for
+      firstArgument <- IO(args(0))
+      secondArgument <- IO(args(1))
+      dividend <- IO(firstArgument.toInt)
+      divisor  <- IO(secondArgument.toInt)
+      quotient <- IO(dividend / divisor)
+    yield s"$dividend / $divisor = $quotient"
